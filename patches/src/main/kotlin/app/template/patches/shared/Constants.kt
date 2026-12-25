@@ -62,4 +62,12 @@ object Constants {
             AppTarget(version = "3.0.2", versionCode = 302, minSdk = 29),
         )
     )
+
+    val SWAPFY_COMPATIBILITY = Compatibility(
+        name = "Swapify",
+        packageName = "com.swapface.androidapp",
+        targets = listOf(
+            AppTarget(version = "4.15.03", versionCode = 280),
+        )
+    )
 }
