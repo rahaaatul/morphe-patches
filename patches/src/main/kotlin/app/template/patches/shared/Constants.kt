@@ -13,6 +13,7 @@ object Constants {
         appIconColor = 0x146478,
         targets = listOf(
             AppTarget(version = "2.5.0.8", versionCode = 732),
+            AppTarget(version = "2.5.1.5", versionCode = 750),
         )
     )
 
@@ -41,5 +42,24 @@ object Constants {
             AppTarget(version = "12.0.0", versionCode = 31108308, minSdk = 24),
         ),
         apkFileType = ApkFileType.APK,
+    )
+
+    val PROTONVPN_COMPATIBILITY = Compatibility(
+        name = "Proton VPN",
+        packageName = "ch.protonvpn.android",
+        appIconColor = 0x6D4AFF,
+        targets = listOf(
+            AppTarget(version = "5.20.57.0", versionCode = 605205700),
+            AppTarget(version = "5.20.98.0", versionCode = 605209800),
+        )
+    )
+
+    val FACESWAP_COMPATIBILITY = Compatibility(
+        name = "FaceSwap AI",
+        packageName = "com.jsxface.faceswap",
+        appIconColor = 0xFF5722,
+        targets = listOf(
+            AppTarget(version = "3.0.2", versionCode = 302, minSdk = 29),
+        )
     )
 }
