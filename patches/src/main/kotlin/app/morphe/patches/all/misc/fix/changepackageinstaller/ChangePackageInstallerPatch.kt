@@ -10,7 +10,8 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 @Suppress("unused")
 fun changePackageInstallerPatch(installerPackageName: String) = bytecodePatch(
     name = "Change installer package name",
-    description = "Changes the installer package name reported by the app."
+    description = "Changes the installer package name reported by the app.",
+    default = false
 ) {
     execute {
         // PackageManager is a framework class; try to resolve it from the app dex if present.

@@ -15,7 +15,7 @@ import app.morphe.patches.all.misc.fix.changepackageinstaller.changePackageInsta
 val changeInstallerSource = resourcePatch(
     name = "Change installer source",
     description = "Spoofs the installer source so the app appears to be installed from an app store.",
-    default = true
+    default = false
 ) {
     val packageInstallerName = stringOption(
         key = "packageInstallerName",
