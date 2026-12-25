@@ -6,16 +6,6 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.template.patches.shared.Constants
 import app.template.patches.shared.returnEarly
 
-fun MutableMethod.ensureRegisters(needed: Int) {
-    val impl = implementation ?: return
-    if (impl.registerCount >= needed) return
-    try {
-        val field = impl.javaClass.getDeclaredField("registerCount")
-        field.isAccessible = true
-        field.setInt(impl, needed)
-    } catch (e: Exception) {}
-}
-
 fun MutableMethod.clearBody() {
     val impl = implementation ?: return
     val instructions = impl.instructions.toList()
@@ -31,13 +21,22 @@ fun MutableMethod.clearBody() {
 @Suppress("unused")
 val batteryGuruPremiumPatch = bytecodePatch(
     name = "Unlock Premium",
-    description = "Unlocks all premium features and removes ads",
+    description = "Unlocks all premium features in Battery Guru.",
 ) {
     compatibleWith(Constants.BATTERYGURU_COMPATIBILITY)
 
     execute {
         IsPremiumFingerprint.method.returnEarly(true)
-
-        To0HasPurchaseFingerprint.method.returnEarly(true)
+        IsSubscriptionActiveFingerprint.method.returnEarly(true)
+        StorePremiumFlagFingerprint.method.apply {
+            clearBody()
+            addInstructions(
+                0,
+                "iget-object v0, p0, Lz76;->p:Lga5;\n" +
+                "sget-object v1, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;\n" +
+                "invoke-virtual {v0, v1}, Lga5;->g(Ljava/lang/Object;)V\n" +
+                "return-void"
+            )
+        }
     }
 }
