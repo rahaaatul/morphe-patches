@@ -1,3 +1,9 @@
+## [1.4.0-dev.3](https://github.com/rahaaatul/morphe-patches/compare/v1.4.0-dev.2...v1.4.0-dev.3) (2026-12-25)
+
+### ✨ New Features
+
+* **Battery Guru:** Unlock Premium ([ce92733](https://github.com/rahaaatul/morphe-patches/commit/ce927338f032e33c359cdd821b69f1dfe85dd052))
+
 ## [1.4.0-dev.2](https://github.com/rahaaatul/morphe-patches/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2026-10-23)
 
 ### 🐛 Bug Fixes

@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.4.0-dev.2",
+  "version": "1.4.0-dev.3",
   "patches": [
     {
       "name": "Change installer source",
@@ -58,7 +58,7 @@
     },
     {
       "name": "Unlock Premium",
-      "description": "Unlocks all premium features and removes ads",
+      "description": "Unlocks all premium features in Battery Guru.",
       "default": true,
       "category": null,
       "dependencies": [],
@@ -78,6 +78,18 @@
                 "ARMEABI_V7A": 732,
                 "X86_64": 732,
                 "X86": 732
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "2.5.1.5",
+              "versionCodes": {
+                "ARM64_V8A": 750,
+                "ARMEABI_V7A": 750,
+                "X86_64": 750,
+                "X86": 750
               },
               "isExperimental": false,
               "minSdk": null,
