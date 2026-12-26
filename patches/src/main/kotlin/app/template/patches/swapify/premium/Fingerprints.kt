@@ -51,6 +51,35 @@ object PjgPremiumFlagFingerprint : Fingerprint(
 )
 
 @Suppress("unused")
+object Of5ACrashFixFingerprint : Fingerprint(
+    definingClass = "Lof5;",
+    name = "a",
+    returnType = "Lrf5;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    parameters = listOf("Lpjg;"),
+    filters = listOf(
+        opcode(Opcode.IGET_OBJECT),
+        opcode(Opcode.IGET_OBJECT),
+        opcode(Opcode.IGET_OBJECT),
+    ),
+)
+
+@Suppress("unused")
+object Ff5IsShowBluredImageFingerprint : Fingerprint(
+    definingClass = "Lff5;",
+    name = "u",
+    returnType = "Ljava/lang/Object;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    parameters = listOf("Ljava/lang/Object;"),
+    filters = listOf(
+        opcode(Opcode.IF_EQZ),
+        opcode(Opcode.IF_NEZ),
+        opcode(Opcode.MOVE),
+        opcode(Opcode.GOTO),
+    ),
+)
+
+@Suppress("unused")
 object Q3cExpirationFingerprint : Fingerprint(
     definingClass = "Lq3c;",
     name = "e",
