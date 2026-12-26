@@ -1,6 +1,7 @@
 package app.template.patches.swapify.premium
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -120,5 +121,19 @@ object PairipLicenseCheckFingerprint : Fingerprint(
     parameters = listOf("Landroid/content/Context;"),
     filters = listOf(
         opcode(Opcode.CONST_STRING),
+    ),
+)
+
+@Suppress("unused")
+object B99OnboardingSkipFingerprint : Fingerprint(
+    definingClass = "Lb99;",
+    name = "u",
+    returnType = "Ljava/lang/Object;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    parameters = listOf("Ljava/lang/Object;"),
+    filters = listOf(
+        methodCall(definingClass = "Landroid/content/SharedPreferences;", name = "getBoolean", returnType = "Z", parameters = listOf("Ljava/lang/String;", "Z")),
+        opcode(Opcode.MOVE_RESULT),
+        opcode(Opcode.IF_EQZ),
     ),
 )

@@ -23,8 +23,8 @@ fun MutableMethod.clearBody() {
 
 @Suppress("unused")
 val swapifyPremiumPatch = bytecodePatch(
-    name = "Unlock Premium + 10000 Credits + Bypass Pairip",
-    description = "Unlocks all premium features, sets credits to 10000, and bypasses Pairip license check in Swapify.",
+    name = "Unlock Premium + 10000 Credits + Bypass Pairip + Remove Continue Screens",
+    description = "Unlocks all premium features, sets credits to 10000, bypasses Pairip license check, and removes post-login continue screens in Swapify.",
 ) {
     compatibleWith(Constants.SWAPFY_COMPATIBILITY)
 
@@ -92,6 +92,22 @@ val swapifyPremiumPatch = bytecodePatch(
         PairipLicenseCheckFingerprint.method.apply {
             clearBody()
             addInstructions(0, "return-void")
+        }
+
+        // Target 9: b99.u() — force skip onboarding (remove 4 continue screens after login)
+        // Replaces "move-result v3" (result of getBoolean("IS_ONBOARDING_PASSED"))
+        // with "const/4 v3, 0x1" — forces IS_ONBOARDING_PASSED = true,
+        // so the subsequent "if-eqz v3, :cond_4c" never jumps → onboarding always skipped
+        B99OnboardingSkipFingerprint.method.apply {
+            val impl = implementation ?: return@apply
+            val allInstructions = impl.instructions.toList()
+            
+            // Find the first MOVE_RESULT instruction (line 329: move-result v3 after getBoolean)
+            val moveResultIdx = allInstructions.withIndex().firstOrNull { it.value.opcode == Opcode.MOVE_RESULT }?.index
+            if (moveResultIdx != null) {
+                impl.removeInstruction(moveResultIdx)
+                addInstructions(moveResultIdx, "const/4 v3, 0x1")
+            }
         }
     }
 }
