@@ -70,4 +70,12 @@ object Constants {
             AppTarget(version = "4.15.03", versionCode = 280),
         )
     )
+
+    val FREEBUFF_COMPATIBILITY = Compatibility(
+        name = "Freebuff",
+        packageName = "com.freebuff.app",
+        targets = listOf(
+            AppTarget(version = "1.1.6", versionCode = 30, minSdk = 29),
+        )
+    )
 }
